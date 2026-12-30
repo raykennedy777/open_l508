@@ -1,19 +1,19 @@
 # L508 0.116 battery and radio candidates
 
 **Stock baseline and future experiments only.** Efficiency changes are outside
-the [v2 membership patch](OFFLINE_NRF_PATCH_V2.md). Its non-membership
-gate is the [candidate core suite](../tools/test_v2_core_regression.py)
+the [v2 membership patch](../garmin-ant-fix/OFFLINE_NRF_PATCH_V2.md). Its non-membership
+gate is the [candidate core suite](../../tools/test_v2_core_regression.py)
 (7/7), including the existing sample lag, cadence and sleep gates.
 
-The [battery tests](../tools/test_battery_efficiency_candidates.py) (10/10)
-run the [stock fixture](../tools/test_bt_ant_stack.py) in Unicorn 2.1.4 and
+The [battery tests](../../tools/test_battery_efficiency_candidates.py) (10/10)
+run the [stock fixture](../../tools/test_bt_ant_stack.py) in Unicorn 2.1.4 and
 compare host models. Drivers, time, connection handles and radio events are
 simulated. TX means a submitted buffer. No energy, on-air delivery or Garmin
 display result was measured. No binary patch is included.
 
 ## 1. Publish the latest sample on the next battery page
 
-The [stock builders](BT_ANT_STACK_PATCHES.md) serialize before refreshing
+The [stock builders](../garmin-ant-fix/BT_ANT_STACK_PATCHES.md) serialize before refreshing
 the payload (`0x335B4`, light `0x2D026`, radar `0x2CE42`). Both channels show
 one battery page of lag. With 3.90 V followed by a 4.10 V step after page two,
 the fixture gives these last two bytes of page `0x52`.
@@ -41,14 +41,14 @@ that wrap. Extended operation under load remains untested.
 
 ## 2. Share one acquisition between paired opens
 
-[Stock sampling](../decompilation/nrf52/L508.c) at `0x2D6F0` takes five
+[Stock sampling](../../decompilation/nrf52/L508.c) at `0x2D6F0` takes five
 reads (`0x2F314`), averages with integer `(sum + 3) / 5` and converts at
 `0x2F214`. Startup samples at init (`0x2D6DE`), radar open (`0x2CF22`) and
 light open (`0x2C986`). Keep init independent. Replay the first open's fresh
 five readings for the second open only, preserving all three consumers.
-**15 → 10 driver reads saves five.** The [earlier model](../tools/test_retained_membership_spec.py)
+**15 → 10 driver reads saves five.** The [earlier model](../../tools/test_retained_membership_spec.py)
 shares across all three passes (15 → 5), whereas the paired reuse saves five
-reads. The [v2 design](OFFLINE_NRF_PATCH_V2.md) retains stock sampling.
+reads. The [v2 design](../garmin-ant-fix/OFFLINE_NRF_PATCH_V2.md) retains stock sampling.
 
 The [gauge](BATTERY_AND_POWER_ANALYSIS.md) adds five points from raw 5%
 upward, capped at 100. Raw 5–15 also requests warning status 5. Below 5,
@@ -77,20 +77,20 @@ Physical charger detection, elapsed shutdown time and current remain untested.
 ## 3. Keep radio scheduling stable
 
 - **Page scheduling.** Light `0x307E8` gives gaps of 6, 6, 7, 8, 9 TX events
-  for main counts 0–4 outside special responses. The [v2 core test](../tools/test_v2_core_regression.py)
-  measures these gaps after a main join. On [emulated restore](OFFLINE_NRF_PATCH_V2.md),
+  for main counts 0–4 outside special responses. The [v2 core test](../../tools/test_v2_core_regression.py)
+  measures these gaps after a main join. On [emulated restore](../garmin-ant-fix/OFFLINE_NRF_PATCH_V2.md),
   only main applies the saved count at `LIGHT + 1`. Secondary lights keep
   the original count at record offset 8 and set the live count to zero.
   Secondary post-wake cadence remains unmeasured. Radar `0x30756` gives 192
   with empty frames. Initial zero-based positions excluding preload are 7/13
-  on light and 127/319 on radar. The [sleep analysis](GARMIN_ANT_SLEEP_WAKE_BUG.md)
+  on light and 127/319 on radar. The [sleep analysis](../garmin-ant-fix/GARMIN_ANT_SLEEP_WAKE_BUG.md)
   reports suppression at five or more targets, outside this fixture. Page
   generation adds no ADC reads. Fewer common pages may save formatting work
   but leave fixed-period RF activity unchanged and delay battery updates.
   Compare CPU time, current, page order and target latency with 0–5+ targets
   before any change. Preserve target priority and channel period.
 - **Advertising and sleep.** At `0x28870`, interval 200 and duration 10,000
-  imply 125 ms and 100 s under the [inferred SDK layout](BT_ANT_STACK_PATCHES.md).
+  imply 125 ms and 100 s under the [inferred SDK layout](../garmin-ant-fix/BT_ANT_STACK_PATCHES.md).
   Shorter advertising could reduce airtime but impair discovery and reconnect.
   At `0x2EEB4` only a disconnected handle requested stop/start. Direct
   five-minute sleep checks (`0x2D520`, `0x2D85C`) stay awake at 299 s and

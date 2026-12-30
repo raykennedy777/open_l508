@@ -1,6 +1,6 @@
 # Open AT32F403A radar firmware
 
-Source: [`firmware/open_at32/`](../firmware/open_at32/README.md). Image: `build/open_at32.bin`, 25,420 bytes, version 0.112,
+Source: [`firmware/open_at32/`](../../firmware/open_at32/README.md). Image: `build/open_at32.bin`, 25,420 bytes, version 0.112,
 tag `open001`.
 
 **This image never ran on hardware.** All results here come from disassembly, host unit tests and Unicorn emulation.

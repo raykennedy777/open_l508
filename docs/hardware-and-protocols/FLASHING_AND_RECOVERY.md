@@ -33,7 +33,7 @@ dump first.
   (`SYSRESETREQ`) without setting `GPREGRET`.
 - **AT32 radar OTA (`MMCU`):** `CC03` `Q 0x23`–`Q 0x29` bridges unsigned raw
   AT32 binaries over UART (`MG 0x01`–`0x07`). See
-  [AT32_RADAR_AND_MMCU.md](AT32_RADAR_AND_MMCU.md).
+  [AT32_RADAR_AND_MMCU.md](../at32-radar/AT32_RADAR_AND_MMCU.md).
 
 ## Secure DFU validation order (nRF5 SDK 17.1, `nrf_dfu_validation.c`)
 
@@ -128,7 +128,7 @@ that breaks IPX7 sealing.  No fine-pitch probing is needed.
 - It runs the 24 GHz radar DSP and sends `AT` target reports to the nRF52832
   over UART5. Stock firmware `0.112` is available via Magene's `MMCU` endpoint
   (`node_id=263`) and can be flashed unsigned over BLE using
-  `tools/mmcu_flash.py` (see [AT32_RADAR_AND_MMCU.md](AT32_RADAR_AND_MMCU.md)).
+  `tools/mmcu_flash.py` (see [AT32_RADAR_AND_MMCU.md](../at32-radar/AT32_RADAR_AND_MMCU.md)).
 - The AT32 SWD pads are the hardware fallback if a broken custom AT32 image
   ever locks out UART5 `MG 0x01` recovery. As with other Cortex-M parts, check
   read protection before doing anything destructive.

@@ -56,7 +56,7 @@ On SD-enabled async semantics (documented, not used by this chain):
   with sd_evt_get (SVC 0x4B). The chain deliberately disables the SoftDevice
   first so the SVC calls block until completion and reset cannot race an
   in-flight flash operation. Unverified hardware/SDK items are listed in
-  docs/NRF_FLASH_WRITE_PREP.md.
+  docs/nrf52-security-and-dfu/NRF_FLASH_WRITE_PREP.md.
 
 Usage:
     .venv-emu/bin/python tools/poc_nrf_flash_chain.py

@@ -3,8 +3,8 @@
 > **Note:** This is the initial nRF52832 static/emulator analysis written
 > before the upstream radar processor was identified. The radar MCU was later
 > confirmed to be an Artery `AT32F403ACGT7` driving an Infineon BGT24 front end
-> (see [`docs/HARDWARE_AND_PROTOCOL.md`](../../docs/HARDWARE_AND_PROTOCOL.md)
-> and [`docs/AT32_RADAR_AND_MMCU.md`](../../docs/AT32_RADAR_AND_MMCU.md)).
+> (see [`docs/hardware-and-protocols/HARDWARE_AND_PROTOCOL.md`](../../docs/hardware-and-protocols/HARDWARE_AND_PROTOCOL.md)
+> and [`docs/at32-radar/AT32_RADAR_AND_MMCU.md`](../../docs/at32-radar/AT32_RADAR_AND_MMCU.md)).
 
 **The strongest lead for an open-source replacement is the serial connection to the radar.** The nRF52832 application consumes reports containing a target count and pairs of floating-point values consistent with range and closing speed. The code predicts missing targets, controls the lamp and prepares compact radio reports.
 

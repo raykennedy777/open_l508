@@ -71,7 +71,7 @@ Magene's rated `RadarOnly` runtime is **~16 hours** (`~94 mA / ~347 mW` average 
 1. **Constant-only `sleep_ms` patch (`@0x08eac`, stock `30 ms` → `120–200 ms`):**
    - Stock runs at 8.0 Hz continuously (`96 ms` active sweep+DSP+TX + `30 ms` WFI = `125 ms/frame`, emulated).
    - Increasing `sleep_ms` to `120 ms` drops frame rate to 4.7 Hz and cuts active BGT24 RF + DSP duty cycle by 42% (still well inside the nRF52832's 30-check freshness watchdog at `0x2E9A4`).
-2. **Opt-in code patches (`--adaptive-idle`, `--warmup-wfi`):** 4.1 Hz on an empty road and 8.0 Hz with a target. Emulator-tested only. Estimates and the clock-scaling design are in [`AT32_ADAPTIVE_POWER_AND_LIVE_TUNE.md`](AT32_ADAPTIVE_POWER_AND_LIVE_TUNE.md).
+2. **Opt-in code patches (`--adaptive-idle`, `--warmup-wfi`):** 4.1 Hz on an empty road and 8.0 Hz with a target. Emulator-tested only. Estimates and the clock-scaling design are in [`AT32_ADAPTIVE_POWER_AND_LIVE_TUNE.md`](../at32-radar/AT32_ADAPTIVE_POWER_AND_LIVE_TUNE.md).
 
 ---
 

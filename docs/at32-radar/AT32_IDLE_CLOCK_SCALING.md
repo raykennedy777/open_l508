@@ -34,7 +34,7 @@ remain bit-for-bit unchanged.
 
 ## 2. Register Sequence and Runtime Guards
 
-Source: [`firmware/at32_patches/idle_clock_scale.s`](../firmware/at32_patches/idle_clock_scale.s).
+Source: [`firmware/at32_patches/idle_clock_scale.s`](../../firmware/at32_patches/idle_clock_scale.s).
 
 Before touching `CRM_CFG`, `live_sleep_ahb2` enforces six runtime preconditions (failing any
 precondition skips clock scaling and falls back to stock 240 MHz WFI or returns immediately):

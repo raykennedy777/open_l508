@@ -208,7 +208,7 @@ because `0x292EA` writes through a null pointer at each boot.
   "good". Ch. 0 also sends it.
 
 The reproducible Unicorn regression harness for these traces is in
-[`tools/test_bt_ant_stack.py`](../tools/test_bt_ant_stack.py).
+[`tools/test_bt_ant_stack.py`](../../tools/test_bt_ant_stack.py).
 
 ### Other triggers for the same loss
 

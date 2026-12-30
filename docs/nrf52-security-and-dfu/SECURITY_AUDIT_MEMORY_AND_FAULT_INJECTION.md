@@ -123,7 +123,7 @@ address.
 
 ### 1.4 Existing documentation correction
 
-`docs/SEALED_CUSTOM_FIRMWARE_FEASIBILITY.md` and `docs/AT32_RADAR_AND_MMCU.md`
+`docs/hardware-and-protocols/SEALED_CUSTOM_FIRMWARE_FEASIBILITY.md` and `docs/at32-radar/AT32_RADAR_AND_MMCU.md`
 describe `Q 0x26` as copying a fixed `0xF0` bytes. The actual stock
 instruction at `0x303a8` passes the request-provided `chunk_len` to
 `block_copy`; there is no clamp to 0xF0 or 0x100. This is the root cause.
@@ -277,7 +277,7 @@ bugs. No glitch test was performed here.
 - The unit uses nRF52832 Rev 2 pre-Rev-3 APPROTECT. Publicly documented
   voltage/EM glitching of the debug-access enable sequence on this silicon
   revision can bypass APPROTECT and re-open the SWD debug port
-  (`docs/FLASHING_AND_RECOVERY.md` already cites CVE-2020-27211).
+  (`docs/hardware-and-protocols/FLASHING_AND_RECOVERY.md` already cites CVE-2020-27211).
 - SWD pads `GND1/CLK1/DIO1` are exposed on the PCB back but require opening
   the IPX7 enclosure. If APPROTECT is disabled or successfully glitched,
   full flash/RAM read/write is possible.
@@ -288,7 +288,7 @@ bugs. No glitch test was performed here.
 - The app exposes the unbonded buttonless DFU entry service `FE59`
   (`8EC90003`, opcode 0x01) to any BLE peer, which resets into the Nordic
   Secure DFU bootloader without authentication.
-- The live probe documented in `docs/PROBE_NOTES.md` confirms the bootloader
+- The live probe documented in `docs/nrf52-security-and-dfu/PROBE_NOTES.md` confirms the bootloader
   rejects a bad ECDSA init packet with `0x60 0x04 0x05` (INVALID_OBJECT),
   so signature verification is present in normal operation.
 - The ECDSA P-256 verification is implemented in bootloader software on a

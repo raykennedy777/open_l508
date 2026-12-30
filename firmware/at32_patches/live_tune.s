@@ -5,7 +5,7 @@
 @ All new code is in the CAVE, 0x080060a8..0x08006753 (1708 bytes). Stock keeps the CMSIS
 @ function arm_cfft_radix8by4_f32 there. Only FFT lengths 32, 256 and 2048 call it, and this
 @ firmware uses 64 and 128 only. HOOK_FFT removes the one call, so stock code cannot enter
-@ the cave. docs/AT32_LIVE_TUNE_AND_PATCHES.md has the proof.
+@ the cave. docs/at32-radar/AT32_LIVE_TUNE_AND_PATCHES.md has the proof.
 @
 @ tools/tune_at32.py holds the assembled bytes, and writes DEFAULTS and ttc_params.
 @ tools/test_at32_tuning.py assembles this file again and compares it with those bytes.

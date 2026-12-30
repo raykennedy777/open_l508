@@ -2,7 +2,7 @@
 
 Proposed behavior for a supported source build. The [stock observations](BT_ANT_STACK_PATCHES.md)
 and [sleep analysis](GARMIN_ANT_SLEEP_WAKE_BUG.md) supply the RAM field names
-and lifecycle. The [offline model](../tools/test_retained_membership_spec.py)
+and lifecycle. The [offline model](../../tools/test_retained_membership_spec.py)
 tests the policy separately from unmodified stock routines.
 
 ## Record v1
@@ -122,7 +122,7 @@ delivery analysis is included.
   teardown, index zero after closure, and reset request 0x05FA0004. Broadcast
   disconnect leaves the old index until the 8,192-tick cleanup.
 - Both scripts ran with `.venv-emu/bin/python -B`. New suite **7/7**,
-  [existing suite](../tools/test_bt_ant_stack.py) **12/12**. The fixture injects
+  [existing suite](../../tools/test_bt_ant_stack.py) **12/12**. The fixture injects
   a local synthetic connect before ordinary opens and can queue page 0x12
   first. It does not execute a retained boot. Disconnect and timeout policy
   notifications are host inputs. ADC returns are stubs with voltage supplied

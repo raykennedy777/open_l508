@@ -1,7 +1,7 @@
 # L508 DFU init packet — complete decode
 
 Source file: `stock_firmware/nrf52/L508_NRF52832_S313_APP.dat` (141 bytes, user-supplied).
-Schema: Nordic `dfu-cc.proto` (saved at [`tools/dfu-cc.proto`](../tools/dfu-cc.proto)).
+Schema: Nordic `dfu-cc.proto` (saved at [`tools/dfu-cc.proto`](../../tools/dfu-cc.proto)).
 Reproduce with:
 
 ```sh
@@ -11,7 +11,7 @@ python3 tools/decode_init_packet.py \
 
 ## Wire structure
 
-The `.dat` file describes **only the nRF52832 application**; the Artery AT32F403A radar DSP is a separate MCU and is not touched by this DFU package (see [AT32_RADAR_AND_MMCU.md](AT32_RADAR_AND_MMCU.md)).
+The `.dat` file describes **only the nRF52832 application**; the Artery AT32F403A radar DSP is a separate MCU and is not touched by this DFU package (see [AT32_RADAR_AND_MMCU.md](../at32-radar/AT32_RADAR_AND_MMCU.md)).
 
 The `.dat` file is a `dfu.Packet` with field 2 (`signed_command`) present and no
 unsigned `command` field. Nested layout:

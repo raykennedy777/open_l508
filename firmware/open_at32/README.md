@@ -4,7 +4,7 @@ This directory has a new radar application for the AT32F403A of the Magene L508.
 unsigned `MMCU` path (app base `0x08005000`).
 
 **Status: tested only in emulation and in host unit tests. It never ran on a real AT32 or a real BGT24. Do not flash it
-before you complete the stages in [OPEN_AT32_FIRMWARE.md](../../docs/OPEN_AT32_FIRMWARE.md#8-stages-before-a-flash).**
+before you complete the stages in [OPEN_AT32_FIRMWARE.md](../../docs/at32-radar/OPEN_AT32_FIRMWARE.md#8-stages-before-a-flash).**
 
 ## Build and test
 

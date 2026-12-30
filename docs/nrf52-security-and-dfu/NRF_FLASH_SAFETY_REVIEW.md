@@ -79,13 +79,13 @@ fixture first. Offline checks alone cannot lift the hold.
 ## Documentation gaps
 
 - [Write preparation §§2, 7–9](NRF_FLASH_WRITE_PREP.md) calls scratch RAM safe
-  by inference. The [static map](HARDWARE_AND_PROTOCOL.md) cannot prove runtime
+  by inference. The [static map](../hardware-and-protocols/HARDWARE_AND_PROTOCOL.md) cannot prove runtime
   ownership. Flash readiness and completion were modeled. An unobservable busy
   state cannot serve as a stop gate. An unchanged app could mean no write occurred.
 - Preparation allows 30% charge despite an upward-biased gauge; use a full
   charge at the bench before any flash write.
 - The hardware reference expects `DfuTarg`. Both observed modes used `L508-XXXXX`
-  and exposed FE59. Neither identifies mode alone. The [recovery matrix](FLASHING_AND_RECOVERY.md)
+  and exposed FE59. Neither identifies mode alone. The [recovery matrix](../hardware-and-protocols/FLASHING_AND_RECOVERY.md)
   documents physical pads, leaving debug access and backup availability unproven.
 - Cold boot remains untested. Warm return, button cycling, sleep/wake and USB
   removal cannot establish complete loss and restoration of supply.

@@ -1,6 +1,6 @@
 # Nordic Secure DFU Signature Probe Notes
 
-How [`tools/probe_l508_dfu.py`](../tools/probe_l508_dfu.py) checks whether the
+How [`tools/probe_l508_dfu.py`](../../tools/probe_l508_dfu.py) checks whether the
 stock nRF52832 bootloader enforces ECDSA P-256 signatures without erasing flash,
 plus the live test result confirming signature enforcement (`0x05 INVALID_OBJECT`).
 

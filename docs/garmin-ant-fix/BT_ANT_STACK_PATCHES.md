@@ -5,7 +5,7 @@ firmware build, test a sleep-only membership snapshot and an explicit shared
 channel lifecycle. Do not assume index 1. The stock controller workaround is
 a fresh network join. Confirm whether the Garmin actually sends one.
 
-This is an offline behavioral study. [The regression harness](../tools/test_bt_ant_stack.py)
+This is an offline behavioral study. [The regression harness](../../tools/test_bt_ant_stack.py)
 runs selected stock Thumb routines in Unicorn. It includes a host-side model of
 a local reconnect. There is no modified application, DFU package, flash procedure
 or integrity correction. No BLE, ANT radio, device, or network access was used.
@@ -25,8 +25,8 @@ both inputs by SHA-256 before running tests.
 | Artifact | SHA-256 |
 |---|---|
 | `stock_firmware/nrf52/L508_NRF52832_S313_APP.bin` (git-ignored) | `e3b1161bb37e53262ef745346682d483b72cb7ab0d401af3ee24c4a4823d356d` |
-| [Reconstructed initial data](../decompilation/nrf52/ram-20003310.bin) | `61e80b88dfbf81969a363ee1b61b91c021930bab1313a6b8ebc33af928f12e29` |
-| [Offline test](../tools/test_bt_ant_stack.py) | `f70dda6b0555a9a52fad88cbcf857f477e59e3cfd358f64e355ca865c8141fe1` |
+| [Reconstructed initial data](../../decompilation/nrf52/ram-20003310.bin) | `61e80b88dfbf81969a363ee1b61b91c021930bab1313a6b8ebc33af928f12e29` |
+| [Offline test](../../tools/test_bt_ant_stack.py) | `f70dda6b0555a9a52fad88cbcf857f477e59e3cfd358f64e355ca865c8141fe1` |
 
 The stock app occupies `[0x26000, 0x356DC)`, 63,196 bytes, CRC32
 `0x1C4C60E0`. Initial SP is `0x20009688` and the Thumb reset vector is
@@ -209,14 +209,14 @@ default mask or radio timing on the sealed unit.
 
 ## Qualification and recovery
 
-The [flash preparation note](NRF_FLASH_WRITE_PREP.md) describes a constrained
+The [flash preparation note](../nrf52-security-and-dfu/NRF_FLASH_WRITE_PREP.md) describes a constrained
 single-page experiment. No image here has been evaluated for page fit or
 delivery. A matching CRC32 is neither a signature nor evidence of recovery.
-The [signed restore record](NRF_DFU_RESTORE_TEST.md) covers a healthy app only.
-[The safety review](NRF_FLASH_SAFETY_REVIEW.md) advises against experimental
+The [signed restore record](../nrf52-security-and-dfu/NRF_DFU_RESTORE_TEST.md) covers a healthy app only.
+[The safety review](../nrf52-security-and-dfu/NRF_FLASH_SAFETY_REVIEW.md) advises against experimental
 nRF writes on the only sealed unit. AT32 recovery does not restore the nRF.
 
-For bench qualification, follow the safety gates in [NRF_FLASH_SAFETY_REVIEW.md](NRF_FLASH_SAFETY_REVIEW.md):
+For bench qualification, follow the safety gates in [NRF_FLASH_SAFETY_REVIEW.md](../nrf52-security-and-dfu/NRF_FLASH_SAFETY_REVIEW.md):
 
 1. On stock at the bench with no connected BLE logger, record identity, settings,
    light role, battery display and control. Observe normal sleep and wake.

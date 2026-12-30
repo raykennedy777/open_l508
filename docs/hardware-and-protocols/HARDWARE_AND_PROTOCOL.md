@@ -43,7 +43,7 @@ MRT report 2207RSU011-UE; exhibits 6054364 and 6054368, git-ignored under
   Cortex-M4F, 240 MHz, directly beside the nRF52832. It handles the 24 GHz
   radar signal processing and sends the processed target list to the nRF52832
   over UART. Its firmware (`0.112`, `node_id=263`) is updated separately over
-  Magene's `MMCU` protocol — see [AT32_RADAR_AND_MMCU.md](AT32_RADAR_AND_MMCU.md).
+  Magene's `MMCU` protocol — see [AT32_RADAR_AND_MMCU.md](../at32-radar/AT32_RADAR_AND_MMCU.md).
 - **Front side:** 24 GHz patch antenna array + Infineon BGT24 front-end IC, 12
   red SMD tail-light LEDs in a ring, silkscreen `E50100178 VER.A`.
 - **Battery:** 3.7 V 1500 mAh Li-Po pouch (`~5.55 Wh`).
@@ -166,7 +166,7 @@ function use, not silkscreen.
   **Stock adds +5 percentage points** for results ≥5% and caps at 100% before
   reporting (`uVar6 = uVar6 + 5`), so displayed value is shifted (e.g. 50% →
   55%).  Low-battery decision is made **before** that +5 adjustment.  The
-  battery table is reproduced in [`firmware/open_nrf52/include/l508/battery_table.h`](../firmware/open_nrf52/include/l508/battery_table.h).
+  battery table is reproduced in [`firmware/open_nrf52/include/l508/battery_table.h`](../../firmware/open_nrf52/include/l508/battery_table.h).
 - Channel 1: NTC thermistor on P0.30 (AIN6).  `0x2E534` converts ADC count to
   temperature using float Steinhart-Hart-like math with constants around
   `0x2E610`–`0x2E638`, stores centi-degrees/quarter units, and switches
@@ -306,7 +306,7 @@ control commands `MG AC`/`MG AD` and power on the radar (`0x2E66C(4)`).
   self-test and custom live tuning (`TUN1` over `W 0x23`/`W 0x21`).
 - BLE `CC03` `Q 0x23`–`0x29` bridge to `MG 0x01`–`0x07` for unsigned AT32
   firmware updates (`MMCU`, `node_id=263`). See
-  [AT32_RADAR_AND_MMCU.md](AT32_RADAR_AND_MMCU.md) for the complete decoded
+  [AT32_RADAR_AND_MMCU.md](../at32-radar/AT32_RADAR_AND_MMCU.md) for the complete decoded
   protocol and AT32 DSP architecture.
 
 ### 4.3 What the nRF does with target reports
@@ -325,7 +325,7 @@ control commands `MG AC`/`MG AD` and power on the radar (`0x2E66C(4)`).
   re-arm, so a second vehicle shortly after the first can be suppressed.
   Prior Unicorn tests: with limit bit set 5/8 consecutive eligible inputs
   passed; after 15 empty inputs a new target still failed; after 22 empties
-  it passed. The fix is implemented in [`firmware/open_nrf52/src/target_tracker.c`](../firmware/open_nrf52/src/target_tracker.c)
+  it passed. The fix is implemented in [`firmware/open_nrf52/src/target_tracker.c`](../../firmware/open_nrf52/src/target_tracker.c)
   (per-track warned flags + re-arm when the approach clears, keeping stock
   timeout constants configurable).
 - `prepare_radar_report` (`0x2CF8C`) copies filtered list into a radio report;
@@ -375,7 +375,7 @@ control commands `MG AC`/`MG AD` and power on the radar (`0x2E66C(4)`).
 > ANT calls; they are BLE GAP calls. The actual S313 ANT SVCs (`0xC1`–`0xD3`,
 > `0xFA`) and all four ANT+ channels (ch. 0 Bike Radar master, ch. 1 Bike Light
 > master, ch. 2/3 shared light channels) are fully mapped in
-> [GARMIN_ANT_SLEEP_WAKE_BUG.md](GARMIN_ANT_SLEEP_WAKE_BUG.md).
+> [GARMIN_ANT_SLEEP_WAKE_BUG.md](../garmin-ant-fix/GARMIN_ANT_SLEEP_WAKE_BUG.md).
 
 - Radio page handler `handle_radio_page` (`0x2CE08`) responds to page numbers
   `1, 2, 0x30, 0x31, 0x46, 0x50, 0x51, 0x52`; pages `0x50/0x51` trigger

@@ -293,7 +293,7 @@ FDS is bounded: `FUN_0002f63c` writes a 4-byte value for a record id in
 FDS library computes its target pages from its own virtual-page map — the
 caller cannot supply an arbitrary flash address. There is **no** `W`/`Q`/`AT`
 command that writes application code (see
-`docs/SEALED_CUSTOM_FIRMWARE_FEASIBILITY.md` §1.2/§1.3 for the full opcode map).
+`docs/hardware-and-protocols/SEALED_CUSTOM_FIRMWARE_FEASIBILITY.md` §1.2/§1.3 for the full opcode map).
 
 ### 6.1.1 Boot validation and GPREGRET2
 
@@ -409,7 +409,7 @@ Questions for Nordic:
 
 - `tools/poc_nrf_q26.py` — offline Unicorn harness (deterministic; prints the
   evidence in §4).
-- `docs/NRF_Q26_OVERFLOW_POC.md` — this note.
+- `docs/nrf52-security-and-dfu/NRF_Q26_OVERFLOW_POC.md` — this note.
 
 No existing documentation or stock firmware was modified.
 

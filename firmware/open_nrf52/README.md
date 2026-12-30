@@ -3,7 +3,7 @@
 A clean, buildable starting point for replacing the Magene L508 application
 while keeping the stock **SoftDevice S313** and **secure bootloader** in place
 and leaving the **Artery AT32F403A** radar DSP untouched (we only speak its
-UART protocol). See [`docs/HARDWARE_AND_PROTOCOL.md`](../../docs/HARDWARE_AND_PROTOCOL.md) for the full recovered
+UART protocol). See [`docs/hardware-and-protocols/HARDWARE_AND_PROTOCOL.md`](../../docs/hardware-and-protocols/HARDWARE_AND_PROTOCOL.md) for the full recovered
 hardware/protocol reference.
 
 > **Status:** Core protocol, tracker, and battery logic are host-tested; hardware
@@ -11,7 +11,7 @@ hardware/protocol reference.
 > but **have not been run on hardware yet**. The scaffold is bare-metal and
 > does **not** initialise the SoftDevice (no BLE/ANT yet); see "SoftDevice /
 > BLE / ANT" below. Do not flash without a full SWD backup first (see
-> [`docs/FLASHING_AND_RECOVERY.md`](../../docs/FLASHING_AND_RECOVERY.md)).
+> [`docs/hardware-and-protocols/FLASHING_AND_RECOVERY.md`](../../docs/hardware-and-protocols/FLASHING_AND_RECOVERY.md)).
 
 ## What is implemented
 
@@ -86,7 +86,7 @@ To add BLE (GATT services, buttonless DFU `FE59`/`8EC90003`, Magene
   array on front.
 - The AT32 radar firmware is kept separate; the stock UART protocol (`AT`
   reports, `MG` commands) is preserved. See
-  [`docs/AT32_RADAR_AND_MMCU.md`](../../docs/AT32_RADAR_AND_MMCU.md) for the
+  [`docs/at32-radar/AT32_RADAR_AND_MMCU.md`](../../docs/at32-radar/AT32_RADAR_AND_MMCU.md) for the
   AT32 side.
 
 ## Known limitations / TODO before hardware bring-up

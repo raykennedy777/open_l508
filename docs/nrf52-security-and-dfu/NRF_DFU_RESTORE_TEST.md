@@ -60,7 +60,7 @@ bootloader. Its key and enforcement settings were unavailable for independent
 verification. Acceptance cannot explain the catalog discrepancy.
 
 No nrfutil was installed and the existing probe cannot install a stock image.
-The [local helper](../tools/restore_l508_0116.py) uses Python 3 and
+The [local helper](../../tools/restore_l508_0116.py) uses Python 3 and
 Bleak 3.1.0 on CoreBluetooth. It pins the archive and entries, uses the
 [Secure DFU BLE flow](https://docs.nordicsemi.com/r/bundle/nrf5_sdk_v17.0.2/page/lib_dfu_transport_ble.html)
 and checks offsets and CRCs every 12 packets and at object boundaries.

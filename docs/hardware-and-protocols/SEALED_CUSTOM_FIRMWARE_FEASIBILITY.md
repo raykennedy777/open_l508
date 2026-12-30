@@ -13,8 +13,8 @@ Primary sources:
   (AT32F403A app 0.112, base `0x08005000`, 133,128 bytes, SHA-256 `60a02bd7…c16a9`)
 - Magene Utility 1.9.1 Dart AOT snapshot (`lib/arm64-v8a/libapp.so`,
   `MMCU` state machine `0x7d6fb0`–`0x7d9490`)
-- `docs/PROBE_NOTES.md` (live signed-DFU rejection probe), `docs/BLE_PROTOCOL.md`,
-  `docs/AT32_RADAR_AND_MMCU.md`, `docs/AT32_TUNING_AND_POWER.md`
+- `docs/nrf52-security-and-dfu/PROBE_NOTES.md` (live signed-DFU rejection probe), `docs/hardware-and-protocols/BLE_PROTOCOL.md`,
+  `docs/at32-radar/AT32_RADAR_AND_MMCU.md`, `docs/at32-radar/AT32_TUNING_AND_POWER.md`
 - Offline helper: `tools/mmcu_offline.py` (packet builders, chunk planner,
   AT32 image safety checks)
 

@@ -136,7 +136,7 @@ Q22_REQUEST = bytes.fromhex("51 22 05 00 01 13 68")
 
 
 def nrf_q22_node1_response(request: bytes, node: bytes) -> bytes:
-    """Mirror of nRF FUN_000339e4 Q 0x22 node-1 branch (docs/NRF_Q26_ROP_CHAIN.md).
+    """Mirror of nRF FUN_000339e4 Q 0x22 node-1 branch (docs/nrf52-security-and-dfu/NRF_Q26_ROP_CHAIN.md).
 
     request[4] must be 1; response[5..6] copy request[5..6]; response[7] is 0
     from FUN_0003020c(0); response[8..16] = [node[0], node[2], node[3],

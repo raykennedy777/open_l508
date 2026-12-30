@@ -3,7 +3,7 @@
 Derived from Ghidra 12.1.4 decompilation of the official AT32F403A radar DSP
 binary (`stock_firmware/at32/dfu_L508_Radar_AT32_M263_V0.112_overseas_online.bin`,
 133,128 bytes, SHA-256 `60a02bd705312ff5bb5cbabd26582254384320d7a5d1799fb83a6cb6068c16a9`,
-298/298 functions decompiled in [AT32.c](../decompilation/at32/AT32.c)),
+298/298 functions decompiled in [AT32.c](../../decompilation/at32/AT32.c)),
 cross-referenced with the nRF52832 `0.116` firmware (`L508.c`) and Magene Utility 1.9.1.
 
 ## 1. AT32F403A Memory Map & Silicon Config
@@ -69,8 +69,8 @@ Bridged verbatim by the nRF52832 (`0x30280`, `0x30390`, `0x303bc`, `0x30430`,
 
 Disassembled directly from Magene Utility 1.9.1 `_kDartIsolateSnapshotInstructions`
 (`0x7d6fb0`–`0x7d9490`) and cross-checked with nRF52832 `L508.c` (`0x30280`–`0x30478`);
-see also [`SEALED_CUSTOM_FIRMWARE_FEASIBILITY.md`](SEALED_CUSTOM_FIRMWARE_FEASIBILITY.md)
-and [`tools/mmcu_offline.py`](../tools/mmcu_offline.py):
+see also [`SEALED_CUSTOM_FIRMWARE_FEASIBILITY.md`](../hardware-and-protocols/SEALED_CUSTOM_FIRMWARE_FEASIBILITY.md)
+and [`tools/mmcu_offline.py`](../../tools/mmcu_offline.py):
 
 - **Chunk sizing (`0x7d7018`–`0x7d709c`):**
   - `chunk_size = min(240, floor((write_budget - 11) / 4) * 4)` (4-byte aligned, e.g. MTU 247 → 232 B → 574 packets)

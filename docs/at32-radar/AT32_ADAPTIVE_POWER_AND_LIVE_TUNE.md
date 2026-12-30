@@ -114,7 +114,7 @@ At 8 pages per second, 30 checks are 3.75 s, so the margin is still 15 times.
 
 ### 3.3 Patch
 
-Source: [`firmware/at32_patches/adaptive_idle.s`](../firmware/at32_patches/adaptive_idle.s).
+Source: [`firmware/at32_patches/adaptive_idle.s`](../../firmware/at32_patches/adaptive_idle.s).
 No code cave is necessary. Region A gets its space from a tighter form of the stock header code.
 
 | Region | Address | Size | Change |
@@ -310,7 +310,7 @@ Recommended first test image: `--preset balanced`. Recommended power image after
 > **Superseded by [`AT32_LIVE_TUNE_AND_PATCHES.md`](AT32_LIVE_TUNE_AND_PATCHES.md):** the nRF52832
 > prepends `57 23` before the 240-byte payload, so `'T' 'U' 'N' '1'` starts at payload offset **2**
 > (not 0), and live tuning is now implemented directly in stock-base patches (`--live-tune`) as well
-> as in [`firmware/open_at32/`](../firmware/open_at32/).
+> as in [`firmware/open_at32/`](../../firmware/open_at32/).
 
 ```text
 W 0x23 payload (240 bytes; see AT32_LIVE_TUNE_AND_PATCHES.md for final offset-2 wire layout)

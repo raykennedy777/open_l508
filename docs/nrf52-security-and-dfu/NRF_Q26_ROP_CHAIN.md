@@ -8,7 +8,7 @@ application flash bytes from
 
 **Artifacts:**
 - `tools/poc_nrf_rop.py` — reproducible Unicorn 2.1.4 harness (corrected)
-- `tools/poc_nrf_q26.py`, `docs/NRF_Q26_OVERFLOW_POC.md` — prior overflow /
+- `tools/poc_nrf_q26.py`, `docs/nrf52-security-and-dfu/NRF_Q26_OVERFLOW_POC.md` — prior overflow /
   LR-overwrite validation (this note builds on them)
 - `decompilation/nrf52/{thumb.txt,L508.c,functions.tsv}`
 

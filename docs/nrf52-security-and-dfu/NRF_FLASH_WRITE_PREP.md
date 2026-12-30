@@ -8,7 +8,7 @@ not modified. New artifacts are limited to:
 - `tools/build_nrf_testapp.py` — reproducible test-app builder + CRC verifier
 - `builds/nrf_testapp_l508.bin` — minimal 2-byte observation test app
 - `builds/nrf_testapp_crc_l508.bin` — CRC32-preserving candidate
-- `docs/NRF_FLASH_WRITE_PREP.md` — this note
+- `docs/nrf52-security-and-dfu/NRF_FLASH_WRITE_PREP.md` — this note
 
 Stock image (unmodified):
 `stock_firmware/nrf52/L508_NRF52832_S313_APP.bin`, base `0x26000`, length
@@ -71,7 +71,7 @@ touched.
 
 Rationale (all **inferred**, not hardware-verified):
 - nRF52832 has 64 KiB RAM `0x20000000..0x2000FFFF`.
-- SoftDevice RAM is documented in `docs/HARDWARE_AND_PROTOCOL.md` as
+- SoftDevice RAM is documented in `docs/hardware-and-protocols/HARDWARE_AND_PROTOCOL.md` as
   `0x20000000..0x2000330F`.
 - App initial data/BSS/heaps/buffers occupy `0x20003310..0x20009687`; the
   vector-table initial MSP is `0x20009688`, so the stack grows downward below
@@ -167,7 +167,7 @@ those sites are real stock BIN bytes.
 
 ### 4.1 Stage 1 — unchanged Q 0x22 + Q 0x26 entry
 
-Same proven entry as `docs/NRF_Q26_ROP_CHAIN.md`:
+Same proven entry as `docs/nrf52-security-and-dfu/NRF_Q26_ROP_CHAIN.md`:
 
 - Q 0x22 request `51 22 05 00 01 13 68` with node bytes
   `20 00 df 94 02 00 00 00 00 00` → response[5..12] gives

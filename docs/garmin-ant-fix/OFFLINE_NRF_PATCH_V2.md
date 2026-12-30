@@ -8,7 +8,7 @@ with a separate page-`0x36` code page that leaves the vector table untouched).
 > `0.116` unit (retaining Garmin light-network membership across automatic
 > sleep/wake and long-press off/on, including charging). However, modifying
 > nRF52832 flash on a sealed unit remains a **one-way risk** without SWD access
-> or a spare unit. Read [NRF_FLASH_SAFETY_REVIEW.md](NRF_FLASH_SAFETY_REVIEW.md)
+> or a spare unit. Read [NRF_FLASH_SAFETY_REVIEW.md](../nrf52-security-and-dfu/NRF_FLASH_SAFETY_REVIEW.md)
 > before touching any live device.
 
 ## 1. What changed from v1
@@ -74,7 +74,7 @@ Magene's update catalog (`response.json`) advertises MD5
 `2bfab33601c2037175acea5934521b305f206e92caaab9645393b0df6231fef2`) has MD5
 `2c3081e51043d9d91cfdd622b47b3d14` (root cause unknown; the extracted `.bin`
 matches its signed `.dat` SHA-256 and restored cleanly via Secure DFU in
-[NRF_DFU_RESTORE_TEST.md](NRF_DFU_RESTORE_TEST.md)).
+[NRF_DFU_RESTORE_TEST.md](../nrf52-security-and-dfu/NRF_DFU_RESTORE_TEST.md)).
 
 Hook sites in app image (`0x2C`: `0x2C514`, `0x2C816`, `0x2C8E8`, `0x2CA5A`,
 `0x2CAEE`; `0x2D`: `0x2D874`, `0x2D8B8`, `0x2D8D2`) branch to page `0x36`.
