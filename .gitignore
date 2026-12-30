@@ -1,0 +1,20 @@
+# Virtualenv & Python caches
+.venv/
+.venv-emu/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Build outputs
+builds/
+firmware/open_nrf52/build/
+firmware/open_at32/build/
+
+# Keep proprietary stock firmware, APKs, FCC photos, and generated local logs out of git
+stock_firmware/
+pics/
+*.apk
+*.csv
+!decompilation/nrf52/*.csv
+logs/
+*.log

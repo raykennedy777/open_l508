@@ -1,0 +1,166 @@
+26200 runtime_start
+263c0 Reset_Handler
+26464 block_copy
+26496 clear_bytes
+26a74 runtime_memory_init
+26b3a expand_initial_data
+26b90 gpio_irq
+26c34 pwm0_irq
+26c44 rtc1_irq
+26c68 adc_irq
+26db0 serial0_irq
+26dc0 pwm1_irq
+26dcc swi0_irq
+26dd0 swi2_irq
+26dd4 system_init
+27180 uart0_irq
+284c0 startup_zero_region
+29044
+29428 enqueue_event
+294c8 dispatch_scheduled_events
+29508 init_event_queue
+29534 app_callback_14
+29544 app_callback_10
+29548 timer_create
+295c4 timer_start
+29658 timer_stop
+29704 uart_fifo_init
+29988 bat_critical_callback_14
+2998c bat_critical_callback_10
+29990 battery_full_callback_14
+29994 battery_full_callback_10
+29a34 power_danger_callback_14
+29a3a power_danger_callback_10
+29a58 acc_brake_callback_14
+29a68 acc_brake_callback_10
+29fbe
+2a258
+2a390
+2a580
+2a688
+2a840
+2a9d8
+2aa02
+2acf8 charge_blink_callback_14
+2acfc charge_blink_callback_10
+2ad02 charge_error_callback_10
+2ad08 charge_out_callback_14
+2ad1a charge_out_callback_10
+2ad20
+2ad2e
+2ad3c charging_callback_14
+2ad42 charging_callback_10
+2af44
+2afae debugging_callback_14
+2afb4 debugging_callback_10
+2afbc
+2b118
+2b150
+2b1b8 light_mode_1_pwm
+2b270 light_mode_9_pwm
+2b290 light_mode_2_pwm
+2b3b0 light_mode_4_pwm
+2b480 light_mode_5_pwm
+2b540 light_mode_0_pwm
+2b5cc light_mode_10_pwm
+2b5ec light_mode_3_pwm
+2b660 light_mode_7_pwm
+2b69c light_mode_8_pwm
+2b79c
+2b7f4 pack_target_fields
+2bb74
+2be4c
+2c0ae idle_blink_callback_14
+2c0b2 idle_blink_callback_10
+2c0b8 idle_callback_14
+2c0ba idle_callback_10
+2c374 light_observer_callback_14
+2c376 light_observer_callback_10
+2c378 light_recovery_callback_14
+2c388 light_recovery_callback_10
+2c498 main
+2c650
+2ce08 handle_radio_page
+2ce8c increment_report_counter
+2cf8c prepare_radar_report
+2d6a4
+2d6ac init_battery_measurement
+2d6f0 sample_battery
+2d7ec
+2d97c
+2d9dc init_status_and_blink_tables
+2da18 request_status
+2da24 dispatch_pending_action
+2da58 post_pending_action
+2da80 request_blink
+2ddbc consider_radar_warning
+2de94 load_light_settings
+2df38 init_light_events
+2e1d4 recover_after_quiet
+2e20c apply_selected_light_mode
+2e33c
+2e740
+2e88c handle_target_frame
+2e9a4 check_radar_freshness
+2ea30 update_presence
+2eb30 copy_filtered_report
+2ebb0
+2ec58
+2ec68 periodic_tick
+2ecb8 init_periodic_tick
+2ed18 parse_uart_frame
+2edc0 service_uart_transactions
+2ee24 init_serial_link
+2ee5c reset_serial_buffer
+2f570
+2f7d0 select_light_output
+2f898 set_brightness_factor
+2f8c4 reset_light_outputs
+2fbb8 install_uart_receiver
+2fcb0 event_index
+2fd0c init_event_table
+2fd68 request_event
+2fdde advance_event
+301b0
+30280
+30478 send_pending_request
+304fc dispatch_uart_frame
+3065c
+3066a
+30678
+3069c
+309c8
+30cd0
+30ce8
+30d08
+31138 idle_wait
+31234
+3134c
+314e8
+327f4
+32ca0
+32cc4 power_blink_callback_14
+32cca power_blink_callback_10
+32d5c power_off_callback_14
+32d78 power_off_callback_10
+32d90 power_on_callback_14
+32da0 power_on_callback_10
+32f90 radar_danger_callback_14
+32fa0 radar_danger_callback_10
+32fa4 quantize_target_ranges
+33028 reconcile_target_history
+331f4 radar_null_callback_14
+331f8 radar_null_callback_10
+3349c
+33e20
+342e0 receive_serial_byte
+34308 uart_dfu_off_callback_14
+3430e uart_dfu_off_callback_10
+34314 uart_dfu_on_callback_14
+3431a uart_dfu_on_callback_10
+34320
+343c4
+343f4 uart_fifo_event
+34558
+3458c
+34714
